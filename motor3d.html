@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulación 3D Motor - ESP32</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motor3d.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="nav-link">← Volver al panel</a>
+        <span class="system-tag">MÓDULO GEMELO 3D • ESP32-MTR-01</span>
+      </div>
+      <div class="user-profile">
+        <span class="user-avatar" aria-hidden="true"></span>
+        <span class="username">Emiliano_vz</span>
+      </div>
+    </nav>
+
+    <main class="sim-container">
+      <header class="header">
+        <div>
+          <h1>Simulación 3D del Motor</h1>
+          <p class="subtitle">Representación volumétrica en tiempo real • 1,450 RPM simuladas</p>
+        </div>
+        <div class="header-meta">
+          <div class="status">
+            <span class="status-dot"></span>
+            <span>Eje activo</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="viewport-3d" aria-label="Modelo 3D de motor eléctrico">
+        <div class="grid-floor"></div>
+
+        <div class="motor-assembly">
+          <!-- Base de montaje -->
+          <div class="motor-base">
+            <div class="face base-top"></div>
+            <div class="face base-front"></div>
+            <div class="face base-side"></div>
+          </div>
+
+          <!-- Carcasa / Estator con aletas térmicas -->
+          <div class="motor-stator">
+            <div class="stator-body">
+              <div class="fin fin-1"></div>
+              <div class="fin fin-2"></div>
+              <div class="fin fin-3"></div>
+              <div class="fin fin-4"></div>
+              <div class="fin fin-5"></div>
+            </div>
+            <!-- Caja de bornes superior -->
+            <div class="terminal-box">
+              <span class="led-indicator"></span>
+            </div>
+          </div>
+
+          <!-- Tapa frontal y rotor/eje giratorio -->
+          <div class="front-bell"></div>
+          <div class="rotor-shaft">
+            <div class="shaft-core"></div>
+            <div class="rotor-key"></div>
+          </div>
+        </div>
+
+        <!-- Superposición de datos del nodo -->
+        <div class="hud-overlay">
+          <div class="hud-chip temp">
+            <span class="hud-label">Temp. Núcleo</span>
+            <span class="hud-val">64.2 °C</span>
+          </div>
+          <div class="hud-chip hum">
+            <span class="hud-label">Humedad</span>
+            <span class="hud-val">47 %</span>
+          </div>
+          <div class="hud-chip vib">
+            <span class="hud-label">Vibración RMS</span>
+            <span class="hud-val">0.14 g</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Renderizado CSS 3D nativo (sin librerías externas)</span>
+        <span>Modelo: Motor Asíncrono Trifásico Simulado</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

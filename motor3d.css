@@ -1,0 +1,249 @@
+.sim-container {
+  width: 100%;
+}
+
+.viewport-3d {
+  position: relative;
+  height: 440px;
+  background: radial-gradient(circle at 50% 45%, #161b24 0%, #0b0d10 78%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 950px;
+}
+
+/* Rejilla técnica en perspectiva */
+.grid-floor {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  background-image:
+    linear-gradient(to right, rgba(86, 168, 245, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(86, 168, 245, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  transform: rotateX(68deg) translateZ(-115px);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 25%, transparent 70%);
+}
+
+/* Ensamble principal del motor en 3D */
+.motor-assembly {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transform: rotateX(-16deg) rotateY(-32deg);
+  animation: float-oscillation 5s ease-in-out infinite;
+}
+
+/* Base de anclaje */
+.motor-base {
+  position: absolute;
+  bottom: 18px;
+  left: 55px;
+  width: 180px;
+  height: 22px;
+  transform-style: preserve-3d;
+}
+
+.base-top {
+  position: absolute;
+  width: 180px;
+  height: 110px;
+  background-color: #161a22;
+  border: 1px solid #2b3342;
+  transform: rotateX(90deg) translateZ(55px);
+}
+
+.base-front {
+  position: absolute;
+  width: 180px;
+  height: 22px;
+  background-color: #11141b;
+  border: 1px solid #262d3b;
+  transform: translateZ(55px);
+}
+
+.base-side {
+  position: absolute;
+  width: 110px;
+  height: 22px;
+  background-color: #0e1117;
+  border: 1px solid #222834;
+  transform: rotateY(90deg) translateZ(125px);
+}
+
+/* Carcasa / Estator */
+.motor-stator {
+  position: absolute;
+  top: 42px;
+  left: 50px;
+  width: 190px;
+  height: 118px;
+  transform-style: preserve-3d;
+}
+
+.stator-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #28303e 0%, #171b24 55%, #0f1218 100%);
+  border: 1px solid #384254;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 12px 14px;
+}
+
+/* Aletas de disipación térmica */
+.fin {
+  height: 7px;
+  width: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1b202b, #3a4457, #1b202b);
+  border-top: 1px solid rgba(229, 142, 115, 0.25);
+}
+
+/* Caja de conexiones eléctrica superior */
+.terminal-box {
+  position: absolute;
+  top: -24px;
+  left: 65px;
+  width: 58px;
+  height: 28px;
+  background: linear-gradient(180deg, #232a36, #151921);
+  border: 1px solid #353f50;
+  border-radius: 6px 6px 2px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.led-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* Tapa frontal del motor */
+.front-bell {
+  position: absolute;
+  top: 48px;
+  left: 228px;
+  width: 24px;
+  height: 106px;
+  border-radius: 8px 16px 16px 8px;
+  background: linear-gradient(180deg, #2e3746, #141820);
+  border: 1px solid #3d485c;
+}
+
+/* Eje rotatorio animado */
+.rotor-shaft {
+  position: absolute;
+  top: 89px;
+  left: 250px;
+  width: 56px;
+  height: 24px;
+  transform-style: preserve-3d;
+  animation: spin-shaft 1.1s linear infinite;
+}
+
+.shaft-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px 6px 6px 3px;
+  background: linear-gradient(
+    180deg,
+    #647084 0%,
+    #cbd5e1 35%,
+    #475569 70%,
+    #94a3b8 100%
+  );
+  border: 1px solid #94a3b8;
+}
+
+.rotor-key {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  width: 34px;
+  height: 5px;
+  background-color: #56a8f5;
+  box-shadow: 0 0 8px rgba(86, 168, 245, 0.7);
+  border-radius: 2px;
+}
+
+/* Indicadores flotantes de telemetría */
+.hud-overlay {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 1.15rem;
+  right: 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hud-chip {
+  flex: 1;
+  min-width: 140px;
+  background-color: rgba(18, 21, 27, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.hud-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-chip.temp .hud-val {
+  color: var(--card-temp-accent);
+}
+
+.hud-chip.hum .hud-val {
+  color: var(--card-hum-accent);
+}
+
+.hud-chip.vib .hud-val {
+  color: var(--card-vib-accent);
+}
+
+/* Animaciones */
+@keyframes spin-shaft {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+@keyframes float-oscillation {
+  0%, 100% {
+    transform: rotateX(-16deg) rotateY(-32deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-14deg) rotateY(-28deg) translateY(-3px);
+  }
+}

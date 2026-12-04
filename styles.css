@@ -410,3 +410,25 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-link {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #56a8f5;
+  text-decoration: none;
+  background-color: rgba(86, 168, 245, 0.1);
+  border: 1px solid rgba(86, 168, 245, 0.25);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(86, 168, 245, 0.18);
+  border-color: rgba(86, 168, 245, 0.45);
+}

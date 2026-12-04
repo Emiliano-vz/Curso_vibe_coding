@@ -7,51 +7,160 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="dashboard">
-    <header class="header">
-      <div>
-        <h1>Monitor de Motor</h1>
-        <p class="subtitle">Nodo ESP32 • Lectura simulada</p>
+  <div class="layout">
+    <nav class="topbar">
+      <span class="system-tag">ESP32-MTR-01</span>
+      <div class="user-profile">
+        <span class="user-avatar" aria-hidden="true"></span>
+        <span class="username">Emiliano_vz</span>
       </div>
-      <div class="status">
-        <span class="status-dot"></span>
-        <span>En línea</span>
-      </div>
-    </header>
+    </nav>
 
-    <section class="metrics-grid">
-      <article class="card">
-        <span class="label">Temperatura del Motor</span>
-        <div class="value-group">
-          <span class="value">64.2</span>
-          <span class="unit">°C</span>
+    <div class="content-wrapper">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Sensores</h2>
+          <span class="sidebar-sub">Hardware I/O</span>
         </div>
-        <span class="state normal">Rango nominal</span>
-      </article>
 
-      <article class="card">
-        <span class="label">Humedad Relativa</span>
-        <div class="value-group">
-          <span class="value">47</span>
-          <span class="unit">%</span>
-        </div>
-        <span class="state normal">Ambiente seco</span>
-      </article>
+        <ul class="sensor-list">
+          <li class="sensor-item">
+            <div class="sensor-info">
+              <span class="sensor-name">Temperatura</span>
+              <span class="sensor-pin">GPIO 34 • NTC</span>
+            </div>
+            <span class="sensor-badge connected">
+              <span class="badge-dot"></span>
+              Conectado
+            </span>
+          </li>
 
-      <article class="card">
-        <span class="label">Vibraciones (RMS)</span>
-        <div class="value-group">
-          <span class="value">0.14</span>
-          <span class="unit">g</span>
-        </div>
-        <span class="state normal">Operación estable</span>
-      </article>
-    </section>
+          <li class="sensor-item">
+            <div class="sensor-info">
+              <span class="sensor-name">Humedad</span>
+              <span class="sensor-pin">GPIO 21 • I2C</span>
+            </div>
+            <span class="sensor-badge connected">
+              <span class="badge-dot"></span>
+              Conectado
+            </span>
+          </li>
 
-    <footer class="footer">
-      <span>Última trama: 11:28:00 CST</span>
-      <span>ID: ESP32-MTR-01</span>
-    </footer>
-  </main>
+          <li class="sensor-item">
+            <div class="sensor-info">
+              <span class="sensor-name">Vibraciones</span>
+              <span class="sensor-pin">GPIO 35 • MPU</span>
+            </div>
+            <span class="sensor-badge offline">
+              <span class="badge-dot"></span>
+              Apagado
+            </span>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="dashboard">
+        <header class="header">
+          <div>
+            <h1>Monitor de Motor</h1>
+            <p class="subtitle">Nodo ESP32 • Lectura simulada</p>
+          </div>
+          <div class="header-meta">
+            <time class="datetime" datetime="2026-12-04T12:03">04 Dic 2026 • 12:03 PM</time>
+            <div class="status">
+              <span class="status-dot"></span>
+              <span>En línea</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="metrics-grid">
+          <article class="card card-temp">
+            <span class="label">Temperatura del Motor</span>
+            <div class="value-group">
+              <span class="value">64.2</span>
+              <span class="unit">°C</span>
+            </div>
+            <span class="state">Rango nominal</span>
+          </article>
+
+          <article class="card card-hum">
+            <span class="label">Humedad Relativa</span>
+            <div class="value-group">
+              <span class="value">47</span>
+              <span class="unit">%</span>
+            </div>
+            <span class="state">Ambiente seco</span>
+          </article>
+
+          <article class="card card-vib">
+            <span class="label">Vibraciones (RMS)</span>
+            <div class="value-group">
+              <span class="value">0.14</span>
+              <span class="unit">g</span>
+            </div>
+            <span class="state">Último registro</span>
+          </article>
+        </section>
+
+        <section class="history-section">
+          <div class="history-header">
+            <h2>Lecturas recientes</h2>
+            <span class="history-note">Últimos 5 registros</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Hora</th>
+                  <th>Temperatura</th>
+                  <th>Humedad</th>
+                  <th>Vibraciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>12:03:00</td>
+                  <td>64.2 °C</td>
+                  <td>47 %</td>
+                  <td>0.14 g</td>
+                </tr>
+                <tr>
+                  <td>11:58:00</td>
+                  <td>63.9 °C</td>
+                  <td>47 %</td>
+                  <td>0.13 g</td>
+                </tr>
+                <tr>
+                  <td>11:53:00</td>
+                  <td>63.5 °C</td>
+                  <td>48 %</td>
+                  <td>0.15 g</td>
+                </tr>
+                <tr>
+                  <td>11:48:00</td>
+                  <td>62.8 °C</td>
+                  <td>48 %</td>
+                  <td>0.12 g</td>
+                </tr>
+                <tr>
+                  <td>11:43:00</td>
+                  <td>62.1 °C</td>
+                  <td>49 %</td>
+                  <td>0.13 g</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>Última trama: 12:03:00 CST</span>
+          <span>Protocolo: Telemetría Estática</span>
+        </footer>
+      </main>
+    </div>
+  </div>
 </body>
 </html>
